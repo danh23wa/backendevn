@@ -1,0 +1,31 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: concrete_ai_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: concrete_ai
+      MYSQL_USER: concrete
+      MYSQL_PASSWORD: concrete_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+
+  api:
+    build: .
+    container_name: concrete_ai_api
+    restart: unless-stopped
+    depends_on:
+      - mysql
+    environment:
+      DATABASE_URL: mysql+aiomysql://concrete:concrete_password@mysql:3306/concrete_ai
+      DEBUG: "true"
+      API_PREFIX: /api/v1
+    ports:
+      - "8000:8000"
+
+volumes:
+  mysql_data:

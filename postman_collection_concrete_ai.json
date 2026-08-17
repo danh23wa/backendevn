@@ -1,0 +1,808 @@
+{
+  "info": {
+    "name": "Concrete AI Backend - CRUD Collection",
+    "description": "Postman collection for all 9 database tables in the backend.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "projectId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "documentId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "sampleId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "batchId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "conversationId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "messageId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "feedbackId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "toolId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "testResultId",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Projects",
+      "item": [
+        {
+          "name": "List Projects",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/projects",
+              "host": ["{{baseUrl}}"],
+              "path": ["projects"]
+            }
+          }
+        },
+        {
+          "name": "Create Project",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"PRJ-001\",\n  \"name\": \"Dự án nhà máy bê tông\",\n  \"description\": \"Dự án kiểm tra chất lượng bê tông\",\n  \"status\": \"active\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/projects",
+              "host": ["{{baseUrl}}"],
+              "path": ["projects"]
+            }
+          }
+        },
+        {
+          "name": "Get Project By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/projects/{{projectId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["projects", "{{projectId}}"]
+            }
+          }
+        },
+        {
+          "name": "Update Project",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"PRJ-001-UPDATED\",\n  \"name\": \"Dự án nhà máy bê tông - cập nhật\",\n  \"description\": \"Cập nhật mô tả\",\n  \"status\": \"active\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/projects/{{projectId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["projects", "{{projectId}}"]
+            }
+          }
+        },
+        {
+          "name": "Delete Project",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/projects/{{projectId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["projects", "{{projectId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Documents",
+      "item": [
+        {
+          "name": "List Documents",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/documents",
+              "host": ["{{baseUrl}}"],
+              "path": ["documents"]
+            }
+          }
+        },
+        {
+          "name": "Create Document",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"project_id\": 1,\n  \"title\": \"Bản vẽ kỹ thuật\",\n  \"file_name\": \"drawing.pdf\",\n  \"file_path\": \"/uploads/drawing.pdf\",\n  \"mime_type\": \"application/pdf\",\n  \"content\": \"Nội dung tóm tắt tài liệu\",\n  \"metadata_json\": {\n    \"author\": \"danh\",\n    \"category\": \"design\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/documents",
+              "host": ["{{baseUrl}}"],
+              "path": ["documents"]
+            }
+          }
+        },
+        {
+          "name": "Get Document By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/documents/{{documentId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["documents", "{{documentId}}"]
+            }
+          }
+        },
+        {
+          "name": "Update Document",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"project_id\": 1,\n  \"title\": \"Bản vẽ kỹ thuật cập nhật\",\n  \"file_name\": \"drawing-v2.pdf\",\n  \"file_path\": \"/uploads/drawing-v2.pdf\",\n  \"mime_type\": \"application/pdf\",\n  \"content\": \"Cập nhật nội dung\",\n  \"metadata_json\": {\n    \"author\": \"danh\",\n    \"category\": \"design-updated\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/documents/{{documentId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["documents", "{{documentId}}"]
+            }
+          }
+        },
+        {
+          "name": "Delete Document",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/documents/{{documentId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["documents", "{{documentId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Samples",
+      "item": [
+        {
+          "name": "List Samples",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/samples",
+              "host": ["{{baseUrl}}"],
+              "path": ["samples"]
+            }
+          }
+        },
+        {
+          "name": "Create Sample",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"project_id\": 1,\n  \"sample_code\": \"SAMPLE-001\",\n  \"batch_code\": \"BATCH-001\",\n  \"concrete_grade\": \"M25\",\n  \"sample_type\": \"cylinder\",\n  \"casting_date\": \"2026-08-17\",\n  \"curing_method\": \"water\",\n  \"notes\": \"Mẫu thử nén\",\n  \"metadata_json\": {\n    \"lab\": \"Lab A\",\n    \"weather\": \"sunny\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/samples",
+              "host": ["{{baseUrl}}"],
+              "path": ["samples"]
+            }
+          }
+        },
+        {
+          "name": "Get Sample By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/samples/{{sampleId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["samples", "{{sampleId}}"]
+            }
+          }
+        },
+        {
+          "name": "Update Sample",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"project_id\": 1,\n  \"sample_code\": \"SAMPLE-001-UPDATED\",\n  \"batch_code\": \"BATCH-001\",\n  \"concrete_grade\": \"M30\",\n  \"sample_type\": \"cube\",\n  \"casting_date\": \"2026-08-17\",\n  \"curing_method\": \"steam\",\n  \"notes\": \"Cập nhật mẫu thử\",\n  \"metadata_json\": {\n    \"lab\": \"Lab A\",\n    \"weather\": \"cloudy\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/samples/{{sampleId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["samples", "{{sampleId}}"]
+            }
+          }
+        },
+        {
+          "name": "Delete Sample",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/samples/{{sampleId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["samples", "{{sampleId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Concrete Batches",
+      "item": [
+        {
+          "name": "List Concrete Batches",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/concrete-batches",
+              "host": ["{{baseUrl}}"],
+              "path": ["concrete-batches"]
+            }
+          }
+        },
+        {
+          "name": "Create Concrete Batch",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"project_id\": 1,\n  \"batch_code\": \"BATCH-001\",\n  \"mix_code\": \"MIX-25\",\n  \"concrete_grade\": \"M25\",\n  \"slump_target\": 12.5,\n  \"slump_actual\": 11.8,\n  \"volume_m3\": 8.5,\n  \"cement_kg\": 320.0,\n  \"water_l\": 180.0,\n  \"sand_kg\": 760.0,\n  \"stone_kg\": 1000.0,\n  \"admixture_kg\": 4.5,\n  \"status\": \"created\",\n  \"notes\": \"Lô bê tông thử nghiệm\",\n  \"metadata_json\": {\n    \"plant\": \"Plant 1\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/concrete-batches",
+              "host": ["{{baseUrl}}"],
+              "path": ["concrete-batches"]
+            }
+          }
+        },
+        {
+          "name": "Get Concrete Batch By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/concrete-batches/{{batchId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["concrete-batches", "{{batchId}}"]
+            }
+          }
+        },
+        {
+          "name": "Update Concrete Batch",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"project_id\": 1,\n  \"batch_code\": \"BATCH-001-UPDATED\",\n  \"mix_code\": \"MIX-30\",\n  \"concrete_grade\": \"M30\",\n  \"slump_target\": 14.0,\n  \"slump_actual\": 13.5,\n  \"volume_m3\": 9.0,\n  \"cement_kg\": 350.0,\n  \"water_l\": 175.0,\n  \"sand_kg\": 720.0,\n  \"stone_kg\": 980.0,\n  \"admixture_kg\": 4.8,\n  \"status\": \"created\",\n  \"notes\": \"Cập nhật lô bê tông\",\n  \"metadata_json\": {\n    \"plant\": \"Plant 2\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/concrete-batches/{{batchId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["concrete-batches", "{{batchId}}"]
+            }
+          }
+        },
+        {
+          "name": "Delete Concrete Batch",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/concrete-batches/{{batchId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["concrete-batches", "{{batchId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Conversations",
+      "item": [
+        {
+          "name": "List Conversations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/conversations",
+              "host": ["{{baseUrl}}"],
+              "path": ["conversations"]
+            }
+          }
+        },
+        {
+          "name": "Create Conversation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"project_id\": 1,\n  \"title\": \"Hội thoại kiểm tra chất lượng\",\n  \"status\": \"active\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/conversations",
+              "host": ["{{baseUrl}}"],
+              "path": ["conversations"]
+            }
+          }
+        },
+        {
+          "name": "Get Conversation By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/conversations/{{conversationId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["conversations", "{{conversationId}}"]
+            }
+          }
+        },
+        {
+          "name": "Update Conversation",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"project_id\": 1,\n  \"title\": \"Hội thoại kiểm tra chất lượng - cập nhật\",\n  \"status\": \"active\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/conversations/{{conversationId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["conversations", "{{conversationId}}"]
+            }
+          }
+        },
+        {
+          "name": "Delete Conversation",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/conversations/{{conversationId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["conversations", "{{conversationId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Messages",
+      "item": [
+        {
+          "name": "List Messages",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/messages",
+              "host": ["{{baseUrl}}"],
+              "path": ["messages"]
+            }
+          }
+        },
+        {
+          "name": "Create Message",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"conversation_id\": 1,\n  \"role\": \"user\",\n  \"content\": \"Cho tôi kiểm tra mẫu M25 có đạt tiêu chuẩn không?\",\n  \"model\": \"gpt-4o-mini\",\n  \"tool_name\": \"concrete_analysis\",\n  \"metadata_json\": {\n    \"source\": \"web-app\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/messages",
+              "host": ["{{baseUrl}}"],
+              "path": ["messages"]
+            }
+          }
+        },
+        {
+          "name": "Get Message By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/messages/{{messageId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["messages", "{{messageId}}"]
+            }
+          }
+        },
+        {
+          "name": "Update Message",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"conversation_id\": 1,\n  \"role\": \"assistant\",\n  \"content\": \"Mẫu M25 đạt tiêu chuẩn nếu cường độ nén ở 28 ngày đạt trên 30 MPa.\",\n  \"model\": \"gpt-4o-mini\",\n  \"tool_name\": \"concrete_analysis\",\n  \"metadata_json\": {\n    \"source\": \"web-app\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/messages/{{messageId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["messages", "{{messageId}}"]
+            }
+          }
+        },
+        {
+          "name": "Delete Message",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/messages/{{messageId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["messages", "{{messageId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Feedback",
+      "item": [
+        {
+          "name": "List Feedback",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/feedback",
+              "host": ["{{baseUrl}}"],
+              "path": ["feedback"]
+            }
+          }
+        },
+        {
+          "name": "Create Feedback",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message_id\": 1,\n  \"rating\": \"correct\",\n  \"comment\": \"Câu trả lời hợp lý\",\n  \"correction\": \"Có thể bổ sung chỉ số sức chịu tải\",\n  \"metadata_json\": {\n    \"reviewer\": \"admin\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/feedback",
+              "host": ["{{baseUrl}}"],
+              "path": ["feedback"]
+            }
+          }
+        },
+        {
+          "name": "Get Feedback By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/feedback/{{feedbackId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["feedback", "{{feedbackId}}"]
+            }
+          }
+        },
+        {
+          "name": "Update Feedback",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message_id\": 1,\n  \"rating\": \"incorrect\",\n  \"comment\": \"Cần chỉnh sửa lại kết luận\",\n  \"correction\": \"Nên tính đến tuổi mẫu 28 ngày\",\n  \"metadata_json\": {\n    \"reviewer\": \"admin\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/feedback/{{feedbackId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["feedback", "{{feedbackId}}"]
+            }
+          }
+        },
+        {
+          "name": "Delete Feedback",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/feedback/{{feedbackId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["feedback", "{{feedbackId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tools",
+      "item": [
+        {
+          "name": "List Tools",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/tools",
+              "host": ["{{baseUrl}}"],
+              "path": ["tools"]
+            }
+          }
+        },
+        {
+          "name": "Create Tool",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"concrete_analysis\",\n  \"description\": \"Tool phân tích kết quả bê tông\",\n  \"tool_type\": \"python\",\n  \"schema_json\": {\n    \"type\": \"object\",\n    \"properties\": {\n      \"sample_code\": { \"type\": \"string\" },\n      \"strength\": { \"type\": \"number\" }\n    }\n  },\n  \"implementation\": \"def analyze(sample_code, strength): return True\",\n  \"is_active\": true,\n  \"version\": \"1.0.0\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/tools",
+              "host": ["{{baseUrl}}"],
+              "path": ["tools"]
+            }
+          }
+        },
+        {
+          "name": "Get Tool By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/tools/{{toolId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["tools", "{{toolId}}"]
+            }
+          }
+        },
+        {
+          "name": "Update Tool",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"concrete_analysis_v2\",\n  \"description\": \"Tool phân tích cập nhật\",\n  \"tool_type\": \"python\",\n  \"schema_json\": {\n    \"type\": \"object\",\n    \"properties\": {\n      \"sample_code\": { \"type\": \"string\" },\n      \"strength\": { \"type\": \"number\" },\n      \"unit\": { \"type\": \"string\" }\n    }\n  },\n  \"implementation\": \"def analyze(sample_code, strength, unit): return True\",\n  \"is_active\": true,\n  \"version\": \"2.0.0\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/tools/{{toolId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["tools", "{{toolId}}"]
+            }
+          }
+        },
+        {
+          "name": "Delete Tool",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/tools/{{toolId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["tools", "{{toolId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Test Results",
+      "item": [
+        {
+          "name": "List Test Results",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/test-results",
+              "host": ["{{baseUrl}}"],
+              "path": ["test-results"]
+            }
+          }
+        },
+        {
+          "name": "Create Test Result",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sample_id\": 1,\n  \"test_type\": \"compressive_strength\",\n  \"test_date\": \"2026-08-17\",\n  \"age_days\": 28,\n  \"value\": 32.5,\n  \"unit\": \"MPa\",\n  \"target_value\": 30.0,\n  \"result_status\": \"pass\",\n  \"notes\": \"Đạt tiêu chuẩn\",\n  \"raw_data\": {\n    \"load_kN\": 500,\n    \"area_mm2\": 250000\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/test-results",
+              "host": ["{{baseUrl}}"],
+              "path": ["test-results"]
+            }
+          }
+        },
+        {
+          "name": "Get Test Result By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/test-results/{{testResultId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["test-results", "{{testResultId}}"]
+            }
+          }
+        },
+        {
+          "name": "Update Test Result",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sample_id\": 1,\n  \"test_type\": \"compressive_strength\",\n  \"test_date\": \"2026-08-17\",\n  \"age_days\": 28,\n  \"value\": 35.2,\n  \"unit\": \"MPa\",\n  \"target_value\": 30.0,\n  \"result_status\": \"pass\",\n  \"notes\": \"Cập nhật kết quả thử\",\n  \"raw_data\": {\n    \"load_kN\": 550,\n    \"area_mm2\": 250000\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/test-results/{{testResultId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["test-results", "{{testResultId}}"]
+            }
+          }
+        },
+        {
+          "name": "Delete Test Result",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/test-results/{{testResultId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["test-results", "{{testResultId}}"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
