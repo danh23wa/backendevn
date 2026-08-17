@@ -200,8 +200,10 @@ async def get_query_history(
             {
                 "id": h.id,
                 "question": h.user_question,
+                "answer": h.final_answer,
                 "tool": h.tool_selected,
                 "status": h.execution_status,
+                "error_message": h.error_message,
                 "response_time_ms": h.response_time_ms,
                 "created_at": h.created_at.isoformat(),
             }
